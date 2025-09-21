@@ -1,0 +1,805 @@
+/* GENERAL */
+/* Mengatur gaya dasar untuk seluruh halaman */
+body {
+    font-family: 'Montserrat', sans-serif; /* Jenis font utama */
+    margin: 0; /* Menghilangkan margin default */
+    padding: 0; /* Menghilangkan padding default */
+    background-color: #f4f4f4; /* Warna latar belakang */
+    /* background-image: url('/storage/borobudur.png'); */ /* Gambar latar (dinonaktifkan) */
+}
+
+/* TITLE ELLIPSIS (TITIK TITIK JUDUL) */
+/* Mengatur tampilan judul dengan efek titik-titik jika terlalu panjang */
+.title-ellipsis {
+    font-size: 1rem; /* Ukuran font */
+    font-weight: 600; /* Ketebalan font */
+    color: white; /* Warna teks */
+    margin-bottom: 8px; /* Jarak bawah */
+    display: -webkit-box; /* Model display khusus untuk ellipsis */
+    -webkit-line-clamp: 2; /* Batas maksimum 2 baris */
+    -webkit-box-orient: vertical; /* Orientasi konten vertikal */
+    overflow: hidden; /* Menyembunyikan konten yang overflow */
+    text-overflow: ellipsis; /* Menampilkan ... saat teks terpotong */
+    height: 3em; /* Tinggi tetap untuk 2 baris */
+    line-height: 1.5em; /* Tinggi per baris */
+}
+
+/* CARDS */
+/* Container untuk kumpulan card */
+.cards {
+    display: flex; /* Layout flexbox */
+    justify-content: center; /* Posisi horizontal tengah */
+    flex-wrap: wrap; /* Membungkus card jika tidak cukup ruang */
+    gap: 10px; /* Jarak antar card */
+}
+
+/* Gaya dasar untuk card */
+.card {
+    border-radius: 12px; /* Sudut membulat */
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Animasi perubahan */
+    cursor: pointer; /* Kursor pointer saat dihover */
+}
+
+/* Efek saat card dihover */
+.card:hover {
+    transform: scale(1.05); /* Memperbesar card */
+}
+
+/* Judul dalam card */
+.card-title {
+    font-weight: bold; /* Tebal */
+    margin-bottom: 10px; /* Jarak bawah */
+    font-size: 1.1rem; /* Ukuran font */
+}
+
+/* Deskripsi dalam card */
+.card-desc {
+    font-size: 0.9rem; /* Ukuran font lebih kecil */
+}
+
+/* SECTION TITLE */
+/* Container untuk judul section */
+.section-title {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Posisi vertikal tengah */
+    justify-content: center; /* Posisi horizontal tengah */
+    margin: 40px 0; /* Jarak atas-bawah */
+}
+
+/* Gaya teks judul section */
+.section-title h2 {
+    font-size: 2rem; /* Ukuran font besar */
+    font-weight: normal; /* Ketebalan normal */
+    margin: 0; /* Tanpa margin */
+    color: #1d2b53; /* Warna teks */
+}
+
+/* SECTION TITLE LINE */
+/* Garis pembatas di kiri-kanan judul section */
+.section-title .line {
+    flex: 1; /* Mengisi ruang tersisa */
+    height: 1px; /* Ketebalan garis */
+    background-color: #ccc; /* Warna garis */
+    margin: 0 20px; /* Jarak kiri-kanan */
+}
+
+/* SWIPER */
+/* Container utama swiper */
+.agenda-swiper {
+    padding: 20px 0; /* Padding atas-bawah */
+}
+
+/* Slide individual dalam swiper */
+.swiper-slide {
+    display: flex; /* Layout flexbox */
+    justify-content: center; /* Posisi horizontal tengah */
+}
+
+/* SWIPER NAVIGATION BUTTON */
+/* Tombol navigasi next/prev swiper */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #ffffffff; /* Warna ikon */
+    background: #002147; /* Warna latar */
+    border-radius: 50%; /* Bentuk lingkaran */
+    width: 40px; /* Lebar */
+    height: 40px; /* Tinggi */
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Posisi vertikal tengah */
+    justify-content: center; /* Posisi horizontal tengah */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12); /* Bayangan */
+    transition: transform 0.3s ease; /* Animasi perubahan */
+}
+
+/* Efek hover pada tombol navigasi */
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    background: #1a3b6c; /* Warna latar saat hover */
+    transform: scale(1.05); /* Sedikit membesar */
+}
+
+/* Ikon dalam tombol navigasi */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 18px; /* Ukuran ikon */
+}
+
+/* SWIPER PAGINATION BULLET */
+/* Bullet indikator halaman */
+.swiper-pagination-bullet {
+    background: #002147; /* Warna bullet */
+}
+
+/* Container pagination */
+.swiper-pagination {
+    margin-top: 30px !important; /* Jarak dari atas */
+    position: static !important; /* Posisi normal */
+    display: flex; /* Layout flexbox */
+    justify-content: center; /* Posisi horizontal tengah */
+}
+
+/* BODY */
+/* HEADER */
+/* Header utama halaman */
+.header {
+    background: linear-gradient(to bottom, #002147, #002147aa), url('/storage/main-bg.png') center/cover no-repeat; /* Gradien + gambar latar */
+    text-align: center; /* Teks tengah */
+    padding: 60px 20px; /* Padding */
+    color: #ffffff; /* Warna teks */
+}
+
+/* Logo dalam header */
+.header img {
+    max-width: 90px; /* Lebar maksimum */
+    margin-bottom: 15px; /* Jarak bawah */
+}
+
+/* Judul utama header */
+.header h1 {
+    font-size: 2rem; /* Ukuran font */
+    margin: 0; /* Tanpa margin */
+}
+
+/* Subjudul header */
+.header h2,
+.header h3 {
+    font-size: 2rem; /* Ukuran font */
+    font-weight: 600; /* Ketebalan font */
+}
+
+/* SEARCH BOX */
+/* Kotak pencarian */
+.search-box {
+    position: relative; /* Posisi relatif */
+    width: 300px; /* Lebar */
+    margin: 0 auto; /* Posisi horizontal tengah */
+}
+
+/* Input pencarian */
+.search-box input {
+    width: 100%; /* Lebar penuh */
+    padding: 10px 0px 10px 15px; /* Padding kiri-kanan */
+    border-radius: 50px; /* Bentuk bulat */
+    border: none; /* Tanpa border */
+    font-size: 1rem; /* Ukuran font */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Bayangan */
+}
+
+/* Ikon pencarian */
+.search-box .search-icon {
+    position: absolute; /* Posisi absolut */
+    right: 0px; /* Posisi kanan */
+    top: 50%; /* Posisi vertikal tengah */
+    transform: translateY(-50%); /* Penyesuaian posisi */
+    width: 20px; /* Lebar */
+    height: 20px; /* Tinggi */
+    pointer-events: none; /* Tidak menangkap event mouse */
+    opacity: 0.8; /* Sedikit transparan */
+}
+
+/* MENU */
+/* Menu utama */
+.main-menu {
+    position: sticky; /* Menempel saat discroll */
+    top: 0; /* Posisi atas */
+    z-index: 9999; /* Prioritas tampil di atas */
+    background-color: #002147; /* Warna latar */
+}
+
+/* Daftar menu */
+.main-menu ul {
+    list-style: none; /* Tanpa bullet */
+    display: flex; /* Layout flexbox */
+    justify-content: center; /* Posisi horizontal tengah */
+    margin: 0; /* Tanpa margin */
+    padding: 0; /* Tanpa padding */
+}
+
+/* Item menu */
+.main-menu ul li {
+    position: relative; /* Posisi relatif */
+}
+
+/* Link menu */
+.main-menu ul li a {
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Posisi vertikal tengah */
+    padding: 15px 20px; /* Padding */
+    color: white; /* Warna teks */
+    text-decoration: none; /* Tanpa dekorasi */
+    transition: 0.3s; /* Animasi perubahan */
+    gap: 8px; /* Jarak antar elemen */
+}
+
+/* Efek hover pada link menu */
+.main-menu ul li a:hover {
+    background-color: #1a3b6c; /* Warna latar saat hover */
+}
+
+/* Dropdown menu */
+.main-menu ul li .dropdown {
+    display: none; /* Awalnya tersembunyi */
+    position: absolute; /* Posisi absolut */
+    top: 100%; /* Di bawah item menu */
+    left: 0; /* Posisi kiri */
+    background-color: #1a3b6c; /* Warna latar */
+    min-width: 200px; /* Lebar minimum */
+    z-index: 1000; /* Prioritas tampil */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Bayangan */
+}
+
+/* Item terakhir dropdown */
+.main-menu ul li .dropdown li:last-child a {
+    border-bottom: none; /* Tanpa border bawah */
+}
+
+/* Tampilkan dropdown saat hover */
+.main-menu ul li:hover .dropdown {
+    display: block; /* Tampilkan dropdown */
+}
+
+/* Link dalam dropdown */
+.main-menu ul li .dropdown li a {
+    padding: 12px 16px; /* Padding */
+    border-bottom: 1px solid #003366; /* Garis pembatas */
+    font-size: 0.9rem; /* Ukuran font */
+}
+
+/* Efek hover link dropdown */
+.main-menu ul li .dropdown li a:hover {
+    background-color: #0f2b4d; /* Warna latar saat hover */
+}
+
+/* Ikon panah dropdown */
+.dropdown-arrow {
+    margin-left: 5px; /* Jarak kiri */
+    font-size: 0.8rem; /* Ukuran font */
+    transition: transform 0.3s ease; /* Animasi rotasi */
+}
+
+/* Efek hover pada ikon panah */
+.main-menu ul li:hover .dropdown-arrow {
+    transform: rotate(90deg); /* Rotasi 90 derajat */
+}
+
+/* BANNER */
+/* Banner utama */
+.banner {
+    background-color: white; /* Warna latar */
+}
+
+/* Gambar banner */
+.banner-image {
+    width: 100%; /* Lebar penuh */
+    height: auto; /* Tinggi otomatis */
+}
+
+/* Konten banner */
+.banner-content {
+    background: linear-gradient(to top, #002147, #00214708); /* Gradien transparan */
+    color: white; /* Warna teks */
+    min-height: 500px; /* Tinggi minimum */
+    display: flex; /* Layout flexbox */
+    text-align: center; /* Teks tengah */
+    align-items: flex-end; /* Konten di bagian bawah */
+    position: relative; /* Posisi relatif */
+    padding: 50px; /* Padding */
+    font-size: 20px; /* Ukuran font */
+}
+
+/* LINK TERKAIT */
+/* Section link terkait */
+.links-section {
+    padding: 10px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+}
+
+/* Judul section */
+.links-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Card khusus link */
+.links-section .card {
+    background-color: #fff; /* Warna latar */
+    color: #002147; /* Warna teks */
+    padding: 5px; /* Padding */
+    width: 100px; /* Lebar */
+}
+
+/* Gambar dalam card */
+.links-section .card img {
+    max-height: 50px; /* Tinggi maksimum */
+    margin-bottom: 15px; /* Jarak bawah */
+}
+
+/* Judul card */
+.links-section .card-title {
+    font-weight: bold; /* Tebal */
+    margin-bottom: 10px; /* Jarak bawah */
+    font-size: 11px; /* Ukuran font kecil */
+}
+
+/* Deskripsi card */
+.links-section .card-desc {
+    font-size: 11px; /* Ukuran font kecil */
+}
+
+/* Efek hover card */
+.links-section .card:hover {
+    background-color: #fff; /* Tetap putih */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Tambah bayangan */
+}
+
+/* Link dalam section */
+.links-section a {
+    color: #002147; /* Warna teks */
+    text-decoration: none; /* Tanpa dekorasi */
+}
+
+/* BERITA TERBARU */
+/* Section berita */
+.news-section {
+    padding: 40px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+    max-width: 1200px; /* Lebar maksimum */
+    margin: 0 auto; /* Posisi horizontal tengah */
+}
+
+/* Judul section */
+.news-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Card berita */
+.news-section .card {
+    border-radius: 12px; /* Sudut membulat */
+    overflow: hidden; /* Potong konten yang keluar */
+    box-shadow: 0 4px 12px #0000001a; /* Bayangan */
+    background-color: white; /* Warna latar */
+    text-align: left; /* Teks rata kiri */
+    transition: transform 0.3s; /* Animasi perubahan */
+}
+
+/* Efek hover card berita */
+.news-section .card:hover {
+    transform: scale(1.02); /* Sedikit membesar */
+    background-color: #1a3b6c; /* Ganti warna latar */
+}
+
+/* Container khusus card berita */
+.news-card {
+    height: 380px; /* Tinggi tetap */
+    background: white; /* Warna latar */
+    border-radius: 15px; /* Sudut membulat */
+    box-shadow: 0 6px 20px #0000001a; /* Bayangan */
+    overflow: hidden; /* Potong konten yang keluar */
+    transition: all 0.3s ease; /* Animasi perubahan */
+    max-width: 350px; /* Lebar maksimum */
+    width: 100%; /* Lebar penuh */
+    margin: 0 auto; /* Posisi horizontal tengah */
+}
+
+/* Efek hover card berita */
+.news-card:hover {
+    transform: scale(1.03); /* Sedikit membesar */
+    box-shadow: 0 10px 30px #0000001a; /* Bayangan lebih tebal */
+}
+
+/* Gambar berita */
+.news-card img {
+    width: 100%; /* Lebar penuh */
+    height: 200px; /* Tinggi tetap */
+    object-fit: cover; /* Crop gambar */
+    display: block; /* Tampil sebagai blok */
+}
+
+/* Konten berita */
+.news-content {
+    background: linear-gradient(to top, #002147, #00214708); /* Gradien transparan */
+    color: white; /* Warna teks */
+    padding: 20px; /* Padding */
+    min-height: 120px; /* Tinggi minimum */
+    display: flex; /* Layout flexbox */
+    flex-direction: column; /* Susunan vertikal */
+    justify-content: space-between; /* Distribusi ruang */
+    position: relative; /* Posisi relatif */
+}
+
+/* Link dalam konten berita */
+.news-content a {
+    color: #ffffffff; /* Warna teks */
+    text-decoration: underline; /* Garis bawah */
+    font-style: italic; /* Gaya miring */
+    margin-top: 10px; /* Jarak atas */
+    font-size: 0.9rem; /* Ukuran font */
+}
+
+/* Judul berita */
+.news-content h3 a {
+    color: #ffffffff; /* Warna teks */
+    text-decoration: none; /* Tanpa dekorasi */
+    font-style: normal; /* Gaya normal */
+}
+
+/* Tanggal berita */
+.news-content .news-date {
+    position: relative; /* Posisi relatif */
+    bottom: 0px; /* Posisi bawah */
+    left: 0px; /* Posisi kiri */
+    font-size: 0.8rem; /* Ukuran font kecil */
+    color: #ffffffcc; /* Warna teks transparan */
+}
+
+/* Ikon dalam berita */
+.news-content i {
+    margin-right: 5px; /* Jarak kanan */
+    color: #ffffffcc; /* Warna ikon transparan */
+}
+
+/* LIHAT SEMUA */
+/* Tombol 'Lihat Semua' */
+.lihat-semua {
+    display: inline-block; /* Tampil inline-block */
+    margin-top: 30px; /* Jarak atas */
+    padding: 10px 20px; /* Padding */
+    background-color: #002147; /* Warna latar */
+    color: white; /* Warna teks */
+    border-radius: 30px; /* Bentuk bulat */
+    text-decoration: none; /* Tanpa dekorasi */
+    font-weight: bold; /* Tebal */
+    transition: transform 0.3s ease, background-color 0.3s; /* Animasi perubahan */
+}
+
+/* Efek hover tombol */
+.lihat-semua:hover {
+    background-color: #1a3b6c; /* Warna latar saat hover */
+    transform: scale(1.05); /* Sedikit membesar */
+}
+
+/* PENGUMUMAN */
+/* Section pengumuman */
+.announcement-section {
+    padding: 40px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+}
+
+/* Judul section */
+.announcement-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Card pengumuman */
+.announcement-section .card {
+    height: 380px; /* Tinggi tetap */
+    background-color: #002147; /* Warna latar */
+    color: white; /* Warna teks */
+    padding: 20px; /* Padding */
+    width: 180px; /* Lebar */
+}
+
+/* Efek hover card */
+.announcement-section .card:hover {
+    background-color: #1a3b6c; /* Warna latar saat hover */
+}
+
+/* Konten berita (digunakan ulang) */
+.announcement-section .news-content {
+    background: linear-gradient(to top, #002147, #00214774); /* Gradien transparan */
+}
+
+/* AGENDA KEGIATAN */
+/* Section agenda */
+.agenda-section {
+    padding: 40px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+}
+
+/* Judul section */
+.agenda-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Card agenda */
+.agenda-section .card {
+    height: 170px; /* Tinggi lebih pendek */
+    background-color: #002147; /* Warna latar */
+    color: white; /* Warna teks */
+    padding: 20px; /* Padding */
+    width: 350px; /* Lebar lebih lebar */
+}
+
+/* Efek hover card */
+.agenda-section .card:hover {
+    background-color: #1a3b6c; /* Warna latar saat hover */
+}
+
+/* Konten agenda */
+.agenda-section .news-content {
+    background: linear-gradient(to top, #002147, #002147a2); /* Gradien transparan */
+}
+
+/* Judul card agenda */
+.agenda-section .card-title {
+    font-weight: bold; /* Tebal */
+    margin-bottom: 30px; /* Jarak bawah besar */
+}
+
+/* Deskripsi card agenda */
+.agenda-section .card-desc {
+    margin-top: 10px; /* Jarak atas */
+    margin-bottom: 15px; /* Jarak bawah */
+}
+
+/* WISATA JATENG */
+/* Section wisata */
+.tourism-section {
+    padding: 40px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+}
+
+/* Judul section */
+.tourism-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Card wisata */
+.tourism-section .card {
+    height: 380px; /* Tinggi tetap */
+    background-color: #002147; /* Warna latar */
+    color: white; /* Warna teks */
+    padding: 20px; /* Padding */
+    width: 180px; /* Lebar */
+}
+
+/* Efek hover card */
+.tourism-section .card:hover {
+    background-color: #1a3b6c; /* Warna latar saat hover */
+}
+
+/* Judul wisata */
+.tourism-section h3 {
+    padding-top: 35px; /* Padding atas khusus */
+}
+
+/* Link wisata */
+.tourism-section a {
+    padding-bottom: 20px; /* Padding bawah khusus */
+}
+
+/* KULINER JATENG */
+/* Section kuliner */
+.culinary-section {
+    padding: 40px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+}
+
+/* Judul section */
+.culinary-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Card kuliner */
+.culinary-section .card {
+    height: 380px; /* Tinggi tetap */
+    background-color: #002147; /* Warna latar */
+    color: white; /* Warna teks */
+    padding: 20px; /* Padding */
+    width: 180px; /* Lebar */
+}
+
+/* Efek hover card */
+.culinary-section .card:hover {
+    background-color: #1a3b6c; /* Warna latar saat hover */
+}
+
+/* Judul kuliner */
+.culinary-section h3 {
+    padding-top: 35px; /* Padding atas khusus */
+}
+
+/* Link kuliner */
+.culinary-section a {
+    padding-bottom: 20px; /* Padding bawah khusus */
+}
+
+/* GALERI VIDEO */
+/* Section galeri video */
+.video-gallery-section {
+    padding: 40px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+}
+
+/* Judul section */
+.video-gallery-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Card video */
+.video-gallery-section .card {
+    width: 350px; /* Lebar lebih lebar */
+    height: 300px; /* Tinggi lebih pendek */
+    background-color: #002147; /* Warna latar */
+    color: white; /* Warna teks */
+    padding: 20px; /* Padding */
+}
+
+/* Efek hover card */
+.video-gallery-section .card:hover {
+    background-color: #1a3b6c; /* Warna latar saat hover */
+    transform: scale(1.03); /* Sedikit membesar */
+    box-shadow: 0 10px 30px #0000001a; /* Bayangan lebih tebal */
+}
+
+/* Deskripsi card video */
+.video-gallery-section .card-desc {
+    margin-top: 20px /* Jarak atas khusus */
+}
+
+/* POLLING */
+/* Section polling */
+.polling-section {
+    padding: 40px 20px; /* Padding */
+    background-color: #fff; /* Warna latar */
+    text-align: center; /* Teks tengah */
+}
+
+/* Judul section */
+.polling-section h2 {
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+    font-size: 2rem; /* Ukuran font */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* FOOTER */
+/* Footer utama */
+.footer {
+    background-color: #002147; /* Warna latar */
+    color: white; /* Warna teks */
+    padding: 20px 0; /* Padding atas-bawah */
+    font-family: 'Montserrat', sans-serif; /* Jenis font */
+}
+
+/* Judul footer */
+.footer h2 {
+    text-align: center; /* Teks tengah */
+    font-size: 24px; /* Ukuran font */
+    margin-bottom: 30px; /* Jarak bawah */
+    font-weight: normal; /* Ketebalan normal */
+}
+
+/* Kolom-kolom footer */
+.footer-columns {
+    display: flex; /* Layout flexbox */
+    flex-wrap: wrap; /* Bungkus jika perlu */
+    justify-content: space-around; /* Distribusi ruang */
+    gap: 40px; /* Jarak antar kolom */
+}
+
+/* Kolom individual */
+.footer-column {
+    flex: 1 1 300px; /* Fleksibel dengan basis 300px */
+    max-width: 400px; /* Lebar maksimum */
+}
+
+/* Link dalam footer */
+.footer-column a {
+    color: #ffffffff; /* Warna teks */
+    text-decoration: none; /* Tanpa dekorasi */
+}
+
+/* Efek hover link */
+.footer-column a:hover {
+    color: #ffffff; /* Warna saat hover */
+}
+
+/* Ikon dalam footer */
+.footer-column i {
+    margin-right: 8px; /* Jarak kanan */
+}
+
+/* Layout konten footer */
+.footer-content {
+    display: flex; /* Layout flexbox */
+    flex-wrap: wrap; /* Bungkus jika perlu */
+    justify-content: space-between; /* Distribusi ruang */
+    gap: 40px; /* Jarak antar bagian */
+}
+
+/* Bagian kontak dan lokasi */
+.footer .lokasi,
+.footer .kontak {
+    flex: 1; /* Mengisi ruang tersedia */
+    min-width: 280px; /* Lebar minimum */
+}
+
+/* Daftar kontak */
+.footer .kontak {
+    list-style: none; /* Tanpa bullet */
+    padding: 0; /* Tanpa padding */
+    margin: 0; /* Tanpa margin */
+}
+
+/* Item kontak */
+.footer .kontak li {
+    margin: 12px 0; /* Jarak atas-bawah */
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Posisi vertikal tengah */
+}
+
+/* Item lokasi */
+.footer .lokasi li {
+    margin: 12px 0; /* Jarak atas-bawah */
+    display: flex; /* Layout flexbox */
+    align-items: center; /* Posisi vertikal tengah */
+}
+
+/* Ikon kontak */
+.footer .kontak i {
+    font-size: 20px; /* Ukuran ikon */
+    margin-right: 10px; /* Jarak kanan */
+    color: white; /* Warna ikon */
+}
+
+/* Copyright */
+.footer .copyright p {
+    margin-top: 20px; /* Jarak atas */
+    text-align: center; /* Teks tengah */
+    font-size: 15px; /* Ukuran font */
+}
+
+/* Daftar kontak (alternatif) */
+.footer .kontak-list {
+    padding-left: 0; /* Tanpa padding kiri */
+    margin-left: 0; /* Tanpa margin kiri */
+    list-style: none; /* Tanpa bullet */
+}
+
+/* Ikon gambar kontak */
+.footer .kontak img {
+    width: 20px; /* Lebar */
+    height: 20px; /* Tinggi */
+    margin-right: 10px; /* Jarak kanan */
+    color: white; /* Warna (untuk SVG) */
+}
